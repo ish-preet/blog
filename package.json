@@ -1,0 +1,24 @@
+{
+  "name": "premium-blog",
+  "version": "1.0.0",
+  "description": "Optimized travel and lifestyle blog",
+  "main": "index.js",
+  "scripts": {
+    "start": "gulp",
+    "dev": "gulp",
+    "build": "gulp build",
+    "preview": "gulp preview"
+  },
+  "devDependencies": {
+    "browser-sync": "^2.29.3",
+    "gulp": "^4.0.2",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-concat": "^2.6.1",
+    "gulp-imagemin": "^7.1.0",
+    "gulp-terser": "^2.1.0",
+    "gulp-webp": "^4.0.0"
+  },
+  "dependencies": {
+    "cssnano": "^7.1.7"
+  }
+}

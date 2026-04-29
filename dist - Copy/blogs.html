@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Blogs | WanderLuxe</title>
+    
+    <link rel="preload" href="fonts/stocky.woff2" as="font" type="font/woff2" crossorigin>
+    
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #1a1a1a;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --primary: #2563eb;
+            --font-heading: 'Stocky', Georgia, serif;
+            --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --border-radius: 16px;
+            --border-color: #e2e8f0;
+        }
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --nav-bg: rgba(15, 23, 42, 0.95);
+            --border-color: #334155;
+        }
+        body { font-family: var(--font-body); background-color: var(--bg-color); color: var(--text-color); transition: background-color 0.3s; margin:0;}
+        header { position: fixed; top: 0; width: 100%; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: var(--nav-bg); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); }
+        .logo { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--text-color); text-decoration: none; }
+        .mobile-menu-btn { display: block; border: none; background: none; font-size: 1.5rem; color: var(--text-color); cursor: pointer; }
+        nav { display: none; }
+        @media (min-width: 768px) {
+            .mobile-menu-btn { display: none; }
+            nav { display: flex; gap: 2rem; }
+            nav a { color: var(--text-color); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+        }
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 2rem auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+    
+    <link rel="preload" href="css/style.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="css/style.min.css"></noscript>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">WanderLuxe.</a>
+        <button class="mobile-menu-btn" aria-label="Menu" id="mobile-menu-btn">&#9776;</button>
+        <nav id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="blogs.html" style="color:var(--primary);">Blog</a>
+            <a href="index.html#contact">Contact</a>
+            <button id="theme-toggle" aria-label="Toggle Dark Mode">&#127769;</button>
+        </nav>
+    </header>
+
+    <main class="container" id="blog" style="margin-top: 100px;">
+        <h1 style="text-align:center; font-family:var(--font-heading); font-size: 3.5rem; margin-bottom: 3rem;">Our Stories</h1>
+        
+        <div class="filters">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search articles by title or keyword...">
+            </div>
+            <div class="categories" id="category-filters">
+                <button class="active" data-cat="all">All</button>
+                <button data-cat="Travel">Travel</button>
+                <button data-cat="Nature">Nature</button>
+                <button data-cat="Technology">Technology</button>
+                <button data-cat="Food">Food</button>
+                <button data-cat="Lifestyle">Lifestyle</button>
+                <button data-cat="Adventure">Adventure</button>
+                <button data-cat="Photography">Photography</button>
+                <button data-cat="Business">Business</button>
+            </div>
+        </div>
+
+        <div id="blog-grid" class="grid">
+            <div class="loader" id="grid-loader"></div>
+        </div>
+        
+        <div class="pagination">
+            <button id="load-more" class="btn">Load More Stories</button>
+        </div>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-content container">
+            <div class="footer-logo">WanderLuxe.</div>
+            <div class="socials">
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+                <a href="#">LinkedIn</a>
+            </div>
+            <p>&copy; 2026 WanderLuxe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" aria-label="Back to top">&uarr;</button>
+
+    <script src="js/script.min.js" defer></script>
+</body>
+</html>
